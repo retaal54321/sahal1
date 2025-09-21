@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سهل للتدريب و تنمية الموارد البشرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pantone-7475': '#00A79D',  // Pantone 7475 PC
+                        'pantone-3365': '#009775',  // Pantone 3365 PC
+                        'pantone-7478': '#007D8E',  // Pantone 7478 PC
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+       .hero-section {
+    background-image: url('pack.png.jpeg'); /* أو url('pack.jpeg') إذا كان هذا هو الصحيح */
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 80px;
+        }
+        
+        .scroll-container {
+            scroll-snap-type: x mandatory;
+        }
+        
+        .scroll-item {
+            scroll-snap-align: start;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .certificate-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            background: linear-gradient(to bottom right, #f9f7f0, #f0ece0);
+            border: 15px solid #d4b483;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .certificate-card:hover {
+            transform: rotateY(5deg);
+        }
+        
+        .certificate-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+        }
+        
+        .certificate-card:hover .certificate-overlay {
+            opacity: 1;
+        }
+        
+        .certificate-seal {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #e6c78a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4b483;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .certificate-watermark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.08;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M50,5 C70,5 85,20 85,40 C85,60 70,75 50,75 C30,75 15,60 15,40 C15,20 30,5 50,5 Z" fill="none" stroke="%23000" stroke-width="2"/><text x="50" y="50" text-anchor="middle" font-size="10" fill="%23000">سهل</text></svg>');
+            background-repeat: repeat;
+        }
+        
+        .certificate-border {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid #d4b483;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        
+        .certificate-header {
+            background: linear-gradient(to right, #00A79D, #009775);
+            color: white;
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        /* تحسين الشعار */
+        .logo-container {
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            height: 80px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        /* صفحات التفاصيل */
+        .detail-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .detail-page.active {
+            display: block;
+        }
+        
+        /* تأثيرات للعناصر */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* تأثيرات التمرير */
+        .reveal {
+            position: relative;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+        
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* إصلاحات للهاتف المحمول */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 100vh;
+            }
+            
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .detail-page {
+                padding: 10px;
+            }
+            
+            .logo-img {
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center header-content">
+            <!-- Logo -->
+            <div class="order-1 md:order-1 flex items-center">
+                <a href="index.html" class="logo-container">
+                    <!-- استبدل مسار الصورة بمسار لوجو مركز سهل -->
+                    <img src="logo.png" alt="شعار مركز سهل" class="logo-img">
+                </a>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="order-2 hidden md:flex space-x-8 space-x-reverse">
+                <a href="index.html" class="text-pantone-7475 font-medium hover:text-pantone-7478 transition">الرئيسية</a>
+                <a href="about.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">من نحن</a>
+                <a href="services.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">خدماتنا</a>
+                <a href="courses.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">الدورات التدريبية</a>
+                <a href="consultation.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">الاستشارات</a>
+                <a href="blog.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">المدونة</a>
+                <a href="certificates.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">الشهادات</a>
+                <a href="contact.html" class="text-gray-700 font-medium hover:text-pantone-7478 transition">تواصل معنا</a>
+            </nav>
+            
+            <!-- Register Button -->
+            <a href="register.html" class="order-3 md:order-3 bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">التسجيل</a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="order-4 md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white shadow-lg absolute top-full left-0 right-0 py-4" id="mobile-menu">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="index.html" class="text-pantone-7475 font-medium">الرئيسية</a>
+                <a href="about.html" class="text-gray-700 font-medium">من نحن</a>
+                <a href="services.html" class="text-gray-700 font-medium">خدماتنا</a>
+                <a href="courses.html" class="text-gray-700 font-medium">الدورات التدريبية</a>
+                <a href="consultation.html" class="text-gray-700 font-medium">الاستشارات</a>
+                <a href="blog.html" class="text-gray-700 font-medium">المدونة</a>
+                <a href="certificates.html" class="text-gray-700 font-medium">الشهادات</a>
+                <a href="contact.html" class="text-gray-700 font-medium">تواصل معنا</a>
+                <a href="register.html" class="bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-6 py-2 rounded-full font-medium text-center">التسجيل</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- صفحات التفاصيل (مخفية في البداية) -->
+    <div id="course-details-page" class="detail-page">
+        <div class="container mx-auto px-4 py-8">
+            <button onclick="hideDetailsPage()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg mb-6 flex items-center">
+                <i class="fas fa-arrow-right ml-2"></i> العودة
+            </button>
+            <div id="course-details-content"></div>
+        </div>
+    </div>
+
+    <div id="blog-details-page" class="detail-page">
+        <div class="container mx-auto px-4 py-8">
+            <button onclick="hideDetailsPage()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg mb-6 flex items-center">
+                <i class="fas fa-arrow-right ml-2"></i> العودة
+            </button>
+            <div id="blog-details-content"></div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section pt-16">
+            <div class="text-center mb-8">
+            <!--   <h1 class="text-4xl md:text-5xl font-bold text-white mb-6" data-aos="fade-up">مركز سهل للتدريب وتنمية الموارد البشرية</h1>-->
+               <!-- <p class="text-xl text-white mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">نؤمن بأن الاستثمار الحقيقي يبدأ من تنمية رأس المال البشري</p>-->
+                <a href="contact.html" class="bg-white text-pantone-7475 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition" data-aos="fade-up" data-aos-delay="400">تواصل معنا</a>
+            </div>
+        </section>
+
+        <!-- About Us Preview Section -->
+        <section id="about-preview" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-pantone-7475 mb-4">من نحن</h2>
+                    <div class="w-24 h-1 bg-pantone-7478 mx-auto mb-6 rounded-full"></div>
+                    <p class="text-lg text-gray-700 max-w-3xl mx-auto">نحن في مركز سهل للتدريب وتنمية الموارد البشرية نؤمن بأن الاستثمار الحقيقي يبدأ من تنمية رأس المال البشري وإن الاستثمار في المهارات هو الطريق نحو مستقبل أفضل</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div data-aos="fade-right">
+                        <img src="F:\sahal\tring.png.jpeg" alt="Training Center" class="rounded-2xl shadow-xl w-full h-auto">
+                    </div>
+                    <div data-aos="fade-left" data-aos-delay="200">
+                        <h3 class="text-2xl font-bold text-pantone-7475 mb-4">منهجيتنا في التدريب</h3>
+                        <p class="text-gray-700 mb-6">نؤمن في مركز سهل للتدريب بأن التعلم الفعال هو الذي يحدث فرقاً ملموساً في أداء الأفراد والمؤسسات. لذلك نعتمد على منهجية متكاملة تجمع بين:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">أحدث النظريات والتطبيقات العملية</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">دراسات حالة واقعية من سوق العمل</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">تقييم مستمر وتغذية راجعة فورية</span>
+                            </li>
+                        </ul>
+                        <a href="about.html" class="inline-block mt-6 bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">المزيد عنا</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission Section -->
+        <section class="py-16 bg-gradient-to-r from-pantone-7475 to-pantone-7478 text-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">رؤيتنا ورسالتنا</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Vision -->
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl shadow-lg backdrop-blur-sm feature-card" data-aos="fade-up">
+                        <div class="text-4xl mb-4 text-center">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">رؤيتنا</h3>
+                        <p class="text-center">ان نكون الخيار الأول والأفضل في التدريب وتطوير المهارات وريادة الأعمال الإحترافية في العالم العربي</p>
+                    </div>
+                    
+                    <!-- Mission -->
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl shadow-lg backdrop-blur-sm feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-4xl mb-4 text-center">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">رسالتنا</h3>
+                        <p class="text-center">تقديم حلول تدريبية حديثة تواكب التطورات وتحقق طموحات المؤسسات والافراد نحو الريادة والتميز</p>
+                    </div>
+                    
+                    <!-- Values -->
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl shadow-lg backdrop-blur-sm feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-4xl mb-4 text-center">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">قيمنا</h3>
+                        <p class="text-center">الجودة - الابتكار - الإلتزام - الشفافية - التميز - الإحترافية</p>
+                    </div>
+                    
+                    <!-- Goals -->
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl shadow-lg backdrop-blur-sm feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-4xl mb-4 text-center">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-center">أهدافنا الاستراتيجية</h3>
+                        <ul class="text-sm text-left space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2"></i>
+                                <span>تصميم وتقديم برامج تدريبية عالية الجودة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2"></i>
+                                <span>تعزيز التحول الرقمي عبر حلول تدريبية مبتكرة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2"></i>
+                                <span>تعزيز قيم المسؤولية المجتمعية</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview Section -->
+        <section id="services-preview" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-pantone-7475 mb-4">خدماتنا</h2>
+                <p class="text-lg text-gray-700 text-center mb-12">نقدم مجموعة متكاملة من الخدمات التدريبية والاستشارية</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up">
+                        <div class="text-5xl mb-4 text-pantone-7475">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-pantone-7475">التدريب</h3>
+                        <p class="text-gray-600 mb-4">برامج تدريبية متخصصة في مختلف المجالات الإدارية والفنية وفقاً لاحتياجات العملاء وأحدث الممارسات العالمية.</p>
+                        <a href="services.html" class="text-pantone-7475 font-medium hover:text-pantone-7478 transition">المزيد</a>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-5xl mb-4 text-pantone-7475">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-pantone-7475">التحليل الإحصائي</h3>
+                        <p class="text-gray-600 mb-4">خدمة متكاملة للتحليل الإحصائي للبحوث العلمية باستخدام أحدث البرامج الإحصائية وتقديم التقارير الدقيقة.</p>
+                        <a href="services.html" class="text-pantone-7475 font-medium hover:text-pantone-7478 transition">المزيد</a>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-5xl mb-4 text-pantone-7475">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-pantone-7475">دراسات الجدوى</h3>
+                        <p class="text-gray-600 mb-4">إعداد دراسات الجدوى الاقتصادية للمشروعات بمنهجية علمية وعملية لضمان نجاح الاستثمار وتقليل المخاطر.</p>
+                        <a href="services.html" class="text-pantone-7475 font-medium hover:text-pantone-7478 transition">المزيد</a>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-5xl mb-4 text-pantone-7475">
+                            <i class="fas fa-business-time"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-pantone-7475">الاستشارات الإدارية</h3>
+                        <p class="text-gray-600 mb-4">تقديم استشارات إدارية متخصصة لتطوير الأعمال وتحسين الأداء المؤسسي وزيادة الكفاءة التشغيلية.</p>
+                        <a href="consultation.html" class="text-pantone-7475 font-medium hover:text-pantone-7478 transition">المزيد</a>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="services.html" class="inline-block bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition">عرض جميع الخدمات</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Preview Section -->
+        <section id="courses-preview" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-pantone-7475 mb-4">الدورات التدريبية</h2>
+                <p class="text-lg text-gray-700 text-center mb-12">اكتشف برامجنا التدريبية المصممة خصيصاً لتطوير مهاراتك</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course 1 - تدريب المدربين -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up">
+                       <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80" alt="تدريب المدربين" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">تدريب</span>
+                                <span class="text-gray-500 text-sm">5 أيام</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">دورة تدريب المدربين (TOT)</h3>
+                            <p class="text-gray-600 mb-4">برنامج استراتيجي لتطوير القدرات البشرية وتحقيق التحول التنظيمي من خلال مدربين مؤهلين.</p>
+                            <div class="flex justify-between items-center">
+                               <!-- <span class="text-pantone-7478 font-bold">1,800 ر.س</span>-->
+                                <button onclick="showCourseDetails('tot')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">التفاصيل <i class="fas fa-arrow-left ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Course 2 - إدارة المشاريع -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80" alt="إدارة المشاريع" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">إدارة</span>
+                                <span class="text-gray-500 text-sm">4 أيام</span>
+                           </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">إدارة المشاريع الاحترافية</h3>
+                            <p class="text-gray-600 mb-4">تمكين المشاركين من قيادة مشاريعهم بكفاءة وفق أفضل الممارسات العالمية في إدارة المشاريع.</p>
+                            <div class="flex justify-between items-center">
+                             <!--   <span class="text-pantone-7478 font-bold">1,500 ر.س</span>-->
+                                <button onclick="showCourseDetails('project-management')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">التفاصيل <i class="fas fa-arrow-left ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Course 3 - إدارة الجودة -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="إدارة الجودة" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">جودة</span>
+                                <span class="text-gray-500 text-sm">5 أيام</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">إدارة الجودة والتميز المؤسسي</h3>
+                            <p class="text-gray-600 mb-4">مساعدة الأفراد والمؤسسات في مواجهة المتغيرات والتحديات من خلال تطبيق معايير الجودة والتميز.</p>
+                            <div class="flex justify-between items-center">
+                              <!--  <span class="text-pantone-7478 font-bold">1,600 ر.س</span>-->
+                                <button onclick="showCourseDetails('quality-management')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">التفاصيل <i class="fas fa-arrow-left ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="courses.html" class="inline-block bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition">عرض جميع الدورات</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Preview Section -->
+        <section id="consultation-preview" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-pantone-7475 mb-4">الاستشارات</h2>
+                <p class="text-lg text-gray-700 text-center mb-12">نقدم استشارات إدارية متخصصة لتطوير أعمالك وتحسين أدائك المؤسسي</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Consultation" class="rounded-2xl shadow-xl w-full h-auto">
+                    </div>
+                    <div data-aos="fade-left" data-aos-delay="200">
+                        <h3 class="text-2xl font-bold text-pantone-7475 mb-4">لماذا تختار استشاراتنا؟</h3>
+                        <ul class="space-y-4 mb-6">
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">خبراء متخصصون في مجال الاستشارات الإدارية</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">حلول مخصصة تناسب احتياجات عملك</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">متابعة مستمرة وتقييم للنتائج</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-green-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-check text-pantone-7478"></i>
+                                </div>
+                                <span class="text-gray-700">أسعار تنافسية وعوائد استثمارية مجزية</span>
+                            </li>
+                        </ul>
+                        <a href="consultation.html" class="inline-block bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">طلب استشارة</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Preview Section -->
+        <section id="blog-preview" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-pantone-7475 mb-4">المدونة</h2>
+                <p class="text-lg text-gray-700 text-center mb-12">أحدث المقالات والنصائح في مجال التدريب وتنمية الموارد البشرية</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Blog Post 1 - تدريب المدربين -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80" alt="لماذا يعتبر تدريب المدربين ضروريًا؟" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">تدريب</span>
+                                <span class="text-gray-500 text-sm mr-3">أسبوع واحد</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">لماذا يعتبر تدريب المدربين ضروريًا؟</h3>
+                            <p class="text-gray-600 mb-4">تدريب المدربين ليس مجرد فكرة جيدة، بل هو ضرورة في عالمنا اليوم. المدربون المتميزون يمكنهم تحويل المعلومات إلى مهارات حقيقية.</p>
+                            <button onclick="showBlogDetails('trainer-training')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">اقرأ المزيد <i class="fas fa-arrow-left ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 2 - إدارة المشاريع -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80" alt="نصائح لإدارة المشاريع بنجاح" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">إدارة</span>
+                                <span class="text-gray-500 text-sm mr-3">أسبوعين</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">نصائح لإدارة المشاريع بنجاح</h3>
+                            <p class="text-gray-600 mb-4">إدارة المشاريع قد تكون تحديًا، لكن مع بعض النصائح البسيطة، يمكنك تحقيق النجاح. إليك بعض الاستراتيجيات التي يمكن أن تساعدك.</p>
+                            <button onclick="showBlogDetails('project-management')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">اقرأ المزيد <i class="fas fa-arrow-left ml-1"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 3 - الجودة -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="كيف تسهم معايير الجودة في نجاح المؤسسات؟" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">جودة</span>
+                                <span class="text-gray-500 text-sm mr-3">3 أسابيع</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">كيف تسهم معايير الجودة في نجاح المؤسسات؟</h3>
+                            <p class="text-gray-600 mb-4">الجودة تعني الكثير في عالم الأعمال. عندما تتبنى المؤسسات معايير الجودة، فإنها تعزز من قدرتها على المنافسة.</p>
+                            <button onclick="showBlogDetails('quality-standards')" class="text-pantone-7478 font-medium hover:text-pantone-7475 transition">اقرأ المزيد <i class="fas fa-arrow-left ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="blog.html" class="inline-block bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition">عرض جميع المقالات</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Certificates Preview Section -->
+        <section id="certificates-preview" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-pantone-7475 mb-4">الشهادات</h2>
+                <p class="text-lg text-gray-700 text-center mb-12">استخراج الشهادات الإلكترونية المعتمدة بعد إتمام الدورات التدريبية</p>
+                
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div data-aos="fade-right">
+                            <h3 class="text-xl font-bold mb-6">استخراج الشهادة</h3>
+                            <p class="text-gray-600 mb-6">يمكنك استخراج شهادتك الإلكترونية المعتمدة من خلال ملء النموذج ببيانات الدورة التدريبية الخاصة بك.</p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <div class="bg-green-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-check text-pantone-7478"></i>
+                                    </div>
+                                    <span class="text-gray-700">شهادات معتمدة وموثقة رقمياً</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-green-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-check text-pantone-7478"></i>
+                                    </div>
+                                    <span class="text-gray-700">إمكانية التحقق من صحتها عبر الإنترنت</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-green-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-check text-pantone-7478"></i>
+                                    </div>
+                                    <span class="text-gray-700">تحميل متعدد بصيغة PDF</span>
+                                </li>
+                            </ul>
+                            <a href="certificates.html" class="inline-block bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">استخراج الشهادة</a>
+                        </div>
+                        
+                        <div data-aos="fade-left" data-aos-delay="200">
+                            <div class="certificate-card relative w-full max-w-md rounded-2xl overflow-hidden mx-auto">
+                                <div class="certificate-watermark"></div>
+                                <div class="certificate-border"></div>
+                                <div class="p-8">
+                                    <div class="text-center mb-4">
+                                        <div class="bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white font-bold text-xl rounded-xl px-4 py-2 inline-flex items-center">
+                                            <i class="fas fa-graduation-cap mr-2"></i>
+                                            <span>سهل للتدريب</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <h3 class="text-2xl font-bold text-pantone-7475 mb-2">شهادة إتمام دورة تدريبية</h3>
+                                    
+                                    <div class="flex justify-center mb-6">
+                                        <div class="w-24 h-1 bg-pantone-7478 rounded-full"></div>
+                                    </div>
+                                    
+                                    <p class="text-center text-gray-700 mb-4">يُمنح هذا الشهادة إلى</p>
+                                    <h4 class="text-2xl font-bold text-center text-gray-800 mb-8">محمد أحمد عبد الله</h4>
+                                    
+                                    <p class="text-center text-gray-700 mb-2">لإتمام دورة</p>
+                                    <h5 class="text-xl font-bold text-center text-pantone-7478 mb-8">القيادة الإدارية الحديثة</h5>
+                                    
+                                    <div class="flex justify-center mb-6">
+                                        <div class="w-16 h-1 bg-pantone-7478 rounded-full"></div>
+                                    </div>
+                                    
+                                    <div class="flex justify-between items-center mt-8">
+                                        <div>
+                                            <p class="text-sm text-gray-600">تاريخ الإصدار</p>
+                                            <p class="font-medium">15 أغسطس 2023</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">رقم الشهادة</p>
+                                            <p class="font-medium">SAHL-CERT-2023-0452</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="certificate-seal">
+                                    <i class="fas fa-certificate text-3xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Preview Section -->
+        <section id="contact-preview" class="py-16 bg-gradient-to-r from-pantone-7475 to-pantone-7478 text-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4">تواصل معنا</h2>
+                <p class="text-lg text-center mb-12">نحن هنا لمساعدتك في جميع استفساراتك واحتياجاتك التدريبية</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl text-center backdrop-blur-sm" data-aos="fade-up">
+                        <div class="text-4xl mb-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">العنوان</h3>
+                        <p>شارع الوادي بالقرب من بنك الخرطوم</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl text-center backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-4xl mb-4">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">الهاتف</h3>
+                        <p>+24911111111111</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 p-6 rounded-2xl text-center backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-4xl mb-4">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">البريد الإلكتروني</h3>
+                        <p>@@@@@@@@@@@@@@@@@@</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="contact.html" class="inline-block bg-white text-pantone-7475 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition">اتصل بنا</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white pt-16 pb-8">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                    <!-- About -->
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white font-bold text-xl rounded-xl px-4 py-2 flex items-center">
+                                <i class="fas fa-graduation-cap mr-2"></i>
+                                <span>سهل</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mb-4">مركز متخصص في تقديم حلول تدريبية وتنموية تسهم في بناء كوادر بشرية مؤهلة قادرة على قيادة التغيير والإبداع.</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-lg font-bold mb-6">روابط سريعة</h3>
+                        <ul class="space-y-3">
+                            <li><a href="index.html" class="text-gray-400 hover:text-white transition">الرئيسية</a></li>
+                            <li><a href="about.html" class="text-gray-400 hover:text-white transition">عن المركز</a></li>
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">الخدمات</a></li>
+                            <li><a href="courses.html" class="text-gray-400 hover:text-white transition">الدورات التدريبية</a></li>
+                            <li><a href="consultation.html" class="text-gray-400 hover:text-white transition">الاستشارات</a></li>
+                            <li><a href="certificates.html" class="text-gray-400 hover:text-white transition">الشهادات</a></li>
+                            <li><a href="blog.html" class="text-gray-400 hover:text-white transition">المدونة</a></li>
+                            <li><a href="contact.html" class="text-gray-400 hover:text-white transition">تواصل معنا</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Services -->
+                    <div>
+                        <h3 class="text-lg font-bold mb-6">خدماتنا</h3>
+                        <ul class="space-y-3">
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">التدريب والتطوير</a></li>
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">التحليل الإحصائي</a></li>
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">دراسات الجدوى</a></li>
+                            <li><a href="consultation.html" class="text-gray-400 hover:text-white transition">الاستشارات الإدارية</a></li>
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">تقييم الأداء</a></li>
+                            <li><a href="services.html" class="text-gray-400 hover:text-white transition">التدريب الإلكتروني</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div>
+                        <h3 class="text-lg font-bold mb-6">النشرة البريدية</h3>
+                        <p class="text-gray-400 mb-4">اشترك في نشرتنا البريدية ليصلك كل جديد عن دوراتنا وبرامجنا التدريبية.</p>
+                        <form class="flex">
+                            <input type="email" placeholder="بريدك الإلكتروني" class="bg-gray-800 text-white px-4 py-2 rounded-r-xl focus:outline-none focus:ring-2 focus:ring-pantone-7478 w-full">
+                            <button type="submit" class="bg-gradient-to-r from-pantone-7475 to-pantone-3365 text-white px-4 py-2 rounded-l-xl hover:opacity-90 transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 سهل للتدريب و تنمية الموارد البشرية. جميع الحقوق محفوظة.</p>
+                    <div class="flex space-x-6 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">شروط الاستخدام</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">سياسة الخصوصية</a>
+                        <a href="contact.html" class="text-gray-400 hover:text-white text-sm transition">تواصل معنا</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // تهيئة AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // تأثيرات التمرير
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getElementTop();
+                    var elementVisible = 150;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            
+            window.addEventListener("scroll", reveal);
+            
+            // Certificate form submission
+            const certificateForm = document.getElementById('certificate-form');
+            const certificateResult = document.getElementById('certificate-result');
+            
+            if (certificateForm) {
+                certificateForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                   // const fullName = document.getElementById('full-name').value || 'محمد أحمد عبد الله';
+                  //  const courseName = document.getElementById('course-name').value || 'القيادة الإدارية الحديثة';
+                  //  const trainerName = document.getElementById('trainer-name').value || 'د. خالد السبيعي';
+                  //  const batchNumber = document.getElementById('batch-number').value || '2023-0452';
+                  //  const issueDate = document.getElementById('issue-date').value || '2023-08-15';
+                    
+                    // Format date
+                    const dateObj = new Date(issueDate);
+                    const formattedDate = dateObj.toLocaleDateString('ar-SA', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    // Update preview
+                    document.getElementById('preview-full-name').textContent = fullName;
+                    document.getElementById('preview-course-name').textContent = courseName;
+                    document.getElementById('preview-trainer').textContent = trainerName;
+                    document.getElementById('preview-batch').textContent = batchNumber;
+                    document.getElementById('preview-date').textContent = formattedDate;
+                    
+                    // Show result
+                    certificateResult.classList.remove('hidden');
+                    
+                    // Scroll to result
+                    certificateResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            }
+            
+            // Download certificate button
+            const downloadBtn = document.getElementById('download-certificate');
+            const previewDownload = document.getElementById('preview-download');
+            
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function() {
+                    alert('سيتم الآن تحميل شهادتك بصيغة PDF. شكراً لاستخدامك خدمات مركز سهل للتدريب.');
+                });
+            }
+            
+            if (previewDownload) {
+                previewDownload.addEventListener('click', function() {
+                    alert('سيتم الآن تحميل شهادتك بصيغة PDF. شكراً لاستخدامك خدمات مركز سهل للتدريب.');
+                });
+            }
+            
+            // Consultation form submission
+            const consultationForm = document.getElementById('consultation-form');
+            
+            if (consultationForm) {
+                consultationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const name = document.getElementById('consultation-name').value;
+                    const company = document.getElementById('consultation-company').value;
+                    const email = document.getElementById('consultation-email').value;
+                    const phone = document.getElementById('consultation-phone').value;
+                    const type = document.getElementById('consultation-type').value;
+                    const details = document.getElementById('consultation-details').value;
+                    
+                    // Basic validation
+                    if (!name || !email || !type || !details) {
+                        alert('يرجى ملء جميع الحقول الإلزامية');
+                        return;
+                    }
+                    
+                    // Simulate form submission
+                    alert('شكراً لتواصلكم معنا! سنقوم بالرد على طلب الاستشارة خلال 24 ساعة.');
+                    consultationForm.reset();
+                });
+            }
+        });
+
+        // بيانات الدورات
+        const courses = {
+            'tot': {
+                title: 'دورة تدريب المدربين (TOT)',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
+                description: 'تُعتبر دورة تدريب المدربين (TOT) أداة استراتيجية لتطوير القدرات البشرية وتحقيق التحول التنظيمي من خلال مدربين مؤهلين. تم تصميم البرنامج وفق أحدث معايير التدريب العالمية لتزويد المشاركين بالمهارات اللازمة للاحتراف في عالم التدريب.',
+                objectives: [
+                    'تمكين المتدربين من تصميم وتنفيذ برامج تدريبية فعالة',
+                    'تطوير مهارات التواصل ولغة الجسد',
+                    'تعليم تحليل الاحتياجات التدريبية'
+                ],
+                topics: [
+                    'مفاهيم التدريب وأهميته',
+                    'صفات المدرب الناجح',
+                    'تحليل الاحتياجات التدريبية وتصميم الحقائب التدريبية',
+                    'أساليب التدريب والتعامل مع أنماط المتدربين',
+                    'تقييم البرامج التدريبية وقياس أثرها'
+                ],
+                audience: [
+                    'المديرون والمعلمون',
+                    'المدربون الجدد',
+                    'المهتمون بتطوير مهاراتهم'
+                ],
+               // price: '1,800 ر.س',
+                duration: '5 أيام'
+            },
+            'project-management': {
+                title: 'دورة إدارة المشاريع الاحترافية',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
+                description: 'تُعتبر معرفة إدارة المشاريع من المهارات الأساسية في سوق العمل اليوم. تم تصميم هذه الدورة لتمكين المشاركين من قيادة مشاريعهم بكفاءة.',
+                objectives: [
+                    'تأهيل المشاركين في ريادة إدارة المشاريع',
+                    'تطوير المعرفة والمهارات اللازمة للتخطيط والتنفيذ'
+                ],
+                topics: [
+                    'العمليات الخمس لإدارة المشاريع',
+                    'المجالات المعرفية لإدارة المشاريع',
+                    'المسؤولية الاجتماعية لمديري المشاريع',
+                    'تجنب الأخطاء الشائعة'
+                ],
+                audience: [
+                    'المديرون ومشرفو المشاريع',
+                    'حديثو التخرج',
+                    'المهندسون ورواد الأعمال'
+                ],
+              //  price: '1,500 ر.س',
+                duration: '4 أيام'
+            },
+            'quality-management': {
+                title: 'دورة إدارة الجودة والتميز المؤسسي',
+                image: 'https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+                description: 'تواجه المؤسسات تحديات تتطلب مراجعة شاملة لتطوير قدراتها التنافسية. تم تصميم هذه الدورة لمساعدة الأفراد والمؤسسات في مواجهة المتغيرات.',
+                objectives: [
+                    'تعزيز مهارات تطبيق وتقييم الجودة',
+                    'تحفيز الابتكار والتحسين المستمر'
+                ],
+                topics: [
+                    'أساسيات إدارة الجودة والمبادئ الأساسية',
+                    'أدوات وتقنيات الجودة',
+                    'التميز المؤسسي والابتكار',
+                    'تطوير استراتيجيات الاستدامة'
+                ],
+                audience: [
+                    'مدراء المؤسسات',
+                    'مدراء أقسام الجودة',
+                    'الموظفون المهتمون بتطوير مهاراتهم في الجودة'
+                ],
+                //price: '1,600 ر.س',
+                duration: '5 أيام'
+            }
+        };
+
+        // بيانات المدونات
+        const blogs = {
+            'trainer-training': {
+                title: 'لماذا يعتبر تدريب المدربين ضروريًا؟',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
+                content: `
+                    <p class="mb-4">تدريب المدربين ليس مجرد فكرة جيدة، بل هو ضرورة في عالمنا اليوم. المدربون المتميزون يمكنهم تحويل المعلومات إلى مهارات حقيقية. عندما تكون لديك مدربين مؤهلين، فإنك تضمن أن الموظفين يتعلمون بأفضل الطرق.</p>
+                    
+                    <h2 class="text-xl font-bold text-pantone-7478 mt-6 mb-3">النقاط الرئيسية:</h2>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                        <h3 class="font-bold text-pantone-7475 mb-2">تحسين الأداء:</h3>
+                        <p class="mb-3">التدريب الجيد يعزز من مهارات الموظفين ويزيد من إنتاجيتهم وكفاءتهم في أداء المهام الموكلة إليهم.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">التكيف مع التغيير:</h3>
+                        <p class="mb-3">في عالم سريع التغير، يحتاج الجميع إلى التعلم المستمر لتطوير مهاراتهم والتكيف مع المتغيرات التقنية والتنظيمية.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">بناء ثقافة التعلم:</h3>
+                        <p>المؤسسات التي تستثمر في تدريب المدربين تشجع على التعلم والابتكار وبناء بيئة عمل داعمة للنمو المهني.</p>
+                    </div>
+                    
+                    <p class="mb-4">في الختام، يعد تدريب المدربين استثمارًا ذا قيمة عالية للمؤسسات التي تسعى إلى تحقيق التميز والتنمية المستدامة لقدراتها البشرية.</p>
+                `,
+               // date: '1 أكتوبر 2023',
+             //   author: 'أ. أحمد السبيعي',
+                category: 'تدريب'
+            },
+            'project-management': {
+                title: 'نصائح لإدارة المشاريع بنجاح',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
+                content: `
+                    <p class="mb-4">إدارة المشاريع قد تكون تحديًا، لكن مع بعض النصائح البسيطة، يمكنك تحقيق النجاح. إليك بعض الاستراتيجيات التي يمكن أن تساعدك في إدارة مشاريعك بشكل أكثر فعالية.</p>
+                    
+                    <h2 class="text-xl font-bold text-pantone-7478 mt-6 mb-3">النقاط الرئيسية:</h2>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                        <h3 class="font-bold text-pantone-7475 mb-2">حدد أهدافك بوضوح:</h3>
+                        <p class="mb-3">تأكد من أن الجميع في الفريق يعرف ما هو المطلوب تحقيقه وما هي النتائج المتوقعة من المشروع.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">اختر فريقك بعناية:</h3>
+                        <p class="mb-3">تأكد من أن لديك الأشخاص المناسبين في الأماكن الصحيحة، مع مراعاة المهارات والخبرات المطلوبة.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">تابع تقدم المشروع:</h3>
+                        <p>استخدم أدوات لمتابعة العمل والتأكد من سير الأمور كما هو مخطط، مع إجراء التعديلات اللازمة عند الحاجة.</p>
+                    </div>
+                    
+                    <p class="mb-4">بالإضافة إلى ذلك، من المهم أن تكون مرنًا في التعامل مع التغيرات غير المتوقعة وأن تحافظ على التواصل الفعال مع جميع أصحاب المصلحة.</p>
+                `,
+               // date: '15 سبتمبر 2023',
+                //author: 'د. محمد العتيبي',
+                category: 'إدارة'
+            },
+            'quality-standards': {
+                title: 'كيف تسهم معايير الجودة في نجاح المؤسسات؟',
+                image: 'https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+                content: `
+                    <p class="mb-4">الجودة تعني الكثير في عالم الأعمال. عندما تتبنى المؤسسات معايير الجودة، فإنها تعزز من قدرتها على المنافسة وتحقق رضا العملاء.</p>
+                    
+                    <h2 class="text-xl font-bold text-pantone-7478 mt-6 mb-3">النقاط الرئيسية:</h2>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                        <h3 class="font-bold text-pantone-7475 mb-2">تحسين المنتجات والخدمات:</h3>
+                        <p class="mb-3">الجودة تعني رضا العملاء وولائهم للمؤسسة، مما ينعكس إيجابًا على السمعة والربحية.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">زيادة الكفاءة:</h3>
+                        <p class="mb-3">تقليل الأخطاء يعني توفير الوقت والمال والموارد، وزيادة الإنتاجية والفعالية التشغيلية.</p>
+                        
+                        <h3 class="font-bold text-pantone-7475 mb-2">تشجيع الابتكار:</h3>
+                        <p>المؤسسات التي تركز على الجودة تكون أكثر قدرة على الابتكار والتطوير وتحسين عملياتها باستمرار.</p>
+                    </div>
+                    
+                    <p class="mb-4">علاوة على ذلك، تساعد معايير الجودة في بناء ثقافة organizational excellence وتعزيز الثقة بين العملاء والشركاء وأصحاب المصلحة.</p>
+                `,
+                //date: '5 سبتمبر 2023',
+                //author: 'م. فهد القحطاني',
+                category: 'جودة'
+            }
+        };
+
+        // وظائف إظهار وإخفاء صفحات التفاصيل
+        function showCourseDetails(courseId) {
+            if (courses[courseId]) {
+                const course = courses[courseId];
+                
+                document.getElementById('course-details-content').innerHTML = `
+                    <div class="mb-6">
+                        <img src="${course.image}" alt="${course.title}" class="w-full h-64 object-cover rounded-lg">
+                    </div>
+                    
+                    <h1 class="text-3xl font-bold text-pantone-7475 mb-4">${course.title}</h1>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg mb-6">
+                        <p class="text-gray-700">${course.description}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-pantone-7478 mb-3">محاور الدورة</h2>
+                            <ul class="list-disc list-inside space-y-2">
+                                ${course.topics.map(topic => `<li class="text-gray-700">${topic}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h2 class="text-xl font-bold text-pantone-7478 mb-3">الأهداف</h2>
+                            <ul class="list-disc list-inside space-y-2">
+                                ${course.objectives.map(obj => `<li class="text-gray-700">${obj}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-pantone-7478 mb-3">لمن تُقدم هذه الدورة</h2>
+                            <ul class="list-disc list-inside space-y-2">
+                                ${course.audience.map(aud => `<li class="text-gray-700">${aud}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h2 class="text-xl font-bold text-pantone-7478 mb-3">معلومات الدورة</h2>
+                            <div class="space-y-2">
+                                <p><span class="font-medium">المدة:</span> ${course.duration}</p>
+                                <p><span class="font-medium">السعر:</span> <span class="text-pantone-7475 font-bold">${course.price}</span></p>
+                                <button class="bg-pantone-7475 text-white px-6 py-2 rounded-lg mt-3">التسجيل في الدورة</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('course-details-page').classList.add('active');
+                document.getElementById('main-content').style.display = 'none';
+            }
+        }
+
+        function showBlogDetails(blogId) {
+            if (blogs[blogId]) {
+                const blog = blogs[blogId];
+                
+                document.getElementById('blog-details-content').innerHTML = `
+                    <div class="mb-6">
+                        <img src="${blog.image}" alt="${blog.title}" class="w-full h-64 object-cover rounded-lg">
+                    </div>
+                    
+                    <div class="flex items-center mb-4">
+                        <span class="bg-green-100 text-pantone-7475 text-xs font-medium px-3 py-1 rounded-full">${blog.category}</span>
+                        <span class="text-gray-500 text-sm mr-3">${blog.date}</span>
+                    </div>
+                    
+                    <h1 class="text-3xl font-bold text-pantone-7475 mb-4">${blog.title}</h1>
+                    
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-user text-gray-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium">${blog.author}</p>
+                            <p class="text-xs text-gray-500">كاتب المقال</p>
+                        </div>
+                    </div>
+                    
+                    <div class="prose max-w-none">
+                        ${blog.content}
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h2 class="text-xl font-bold text-pantone-7478 mb-4">شارك هذا المقال</h2>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-blue-100 text-blue-600 p-2 rounded-full">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 text-blue-400 p-2 rounded-full">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-red-100 text-red-600 p-2 rounded-full">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-purple-100 text-purple-600 p-2 rounded-full">
+                                <i class="fas fa-link"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('blog-details-page').classList.add('active');
+                document.getElementById('main-content').style.display = 'none';
+            }
+        }
+
+        function hideDetailsPage() {
+            document.getElementById('course-details-page').classList.remove('active');
+            document.getElementById('blog-details-page').classList.remove('active');
+            document.getElementById('main-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
